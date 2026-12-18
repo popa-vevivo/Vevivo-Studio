@@ -1,0 +1,9 @@
+{
+  "name": "vevivo-studio",
+  "private": true,
+  "scripts": {
+    "dev": "node tests/preview.mjs",
+    "build": "node build-worker.cjs",
+    "test": "node test-auth-service.mjs && node test-crm.mjs && node test-seo.mjs && node test-worker.mjs && node test-project-form.mjs && node test.js && node test-upgrade.mjs && node test-telegram.mjs && node test-moderation.mjs && node test-demo.mjs && node test-security.mjs && node test-workflow.mjs"
+  }
+}

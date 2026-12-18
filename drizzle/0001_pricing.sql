@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS pricing (
+  kind TEXT PRIMARY KEY,
+  amount INTEGER NOT NULL CHECK(amount > 0)
+);

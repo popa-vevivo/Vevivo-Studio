@@ -1,0 +1,1 @@
+CREATE TABLE notification_log (id TEXT PRIMARY KEY,kind TEXT NOT NULL,project_id TEXT NOT NULL,ok INTEGER NOT NULL,created_at TEXT NOT NULL);

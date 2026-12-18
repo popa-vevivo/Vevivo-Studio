@@ -1,0 +1,20 @@
+# Copy to wrangler.toml and replace all resource placeholders.
+name = "vevivo-studio"
+main = "dist/server/index.js"
+compatibility_date = "2025-06-01"
+
+[build]
+command = "npm run build"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "YOUR_D1_DATABASE_NAME"
+database_id = "YOUR_D1_DATABASE_ID"
+migrations_dir = "drizzle"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "YOUR_R2_BUCKET_NAME"
+
+# Set ADMIN_EMAIL, GOOGLE_CLIENT_ID and STUDIO_STORAGE_KEY as server-side secrets/bindings.
+# Never commit actual credentials or a populated local configuration.

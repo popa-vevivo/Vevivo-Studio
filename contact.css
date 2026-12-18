@@ -1,0 +1,51 @@
+.faq h2{margin-bottom:25px}.faq-list{border-top:1px solid var(--line)}.faq-list details{border-bottom:1px solid var(--line);padding:17px 0}.faq-list summary{cursor:pointer;font-size:18px;font-weight:700;line-height:1.4}.faq-list details p{margin:12px 0 0;max-width:720px}.contact-section{background:#242522;color:#f8f5ed;padding:clamp(48px,7vw,100px) 0;scroll-margin-top:0;position:relative;overflow:hidden}.contact-section:before{content:'';position:absolute;pointer-events:none;width:450px;height:450px;border-radius:50%;border:1px solid #e65d3530;box-shadow:0 0 0 35px #e65d3510,0 0 0 70px #e65d350a;left:-300px;top:-210px}.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,7vw,105px);align-items:center;position:relative}.contact-kicker{display:inline-flex;align-items:center;gap:10px;border:1px solid #ffffff30;border-radius:100px;padding:7px 13px;font-size:13px;font-weight:700;color:#f2d1c2;margin-bottom:22px}.contact-kicker span{width:8px;height:8px;border-radius:50%;background:#f27850}.contact-intro h2{font-size:clamp(40px,5.5vw,78px);line-height:1.02}.contact-intro>p{color:#c4c3b9;max-width:460px;font-size:18px;margin:20px 0 28px}.contact-channels{display:grid;gap:10px;max-width:460px}.channel{display:flex;align-items:center;gap:14px;border:1px solid #ffffff25;border-radius:15px;padding:13px 15px;background:#ffffff08;transition:background .2s,transform .2s,border-color .2s}.channel:hover{background:#ffffff12;border-color:#e87955;transform:translateX(4px)}.channel-icon,.form-symbol{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:13px;background:#e65d3526;color:#ff9774}.channel-icon svg{width:23px;height:23px}.channel strong,.channel small{display:block}.channel small{color:#c4c3b9;font-size:14px;overflow-wrap:anywhere}.channel-arrow{margin-left:auto;color:#ff9774}.contact-form{color:var(--ink);padding:clamp(20px,3vw,36px);border-radius:24px;box-shadow:0 20px 55px #0003}.form-heading{display:flex;align-items:center;gap:14px;margin-bottom:24px}.form-symbol{background:#f6dfd1;color:#b74729;font-size:25px}.form-heading h3{margin:0}.form-heading p{margin:3px 0 0;font-size:14px}.contact-form input,.contact-form select,.contact-form textarea{background:#f5f2eb;min-height:46px}.contact-form>.button{width:100%}.result-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.contact-form .fine{margin:12px 0 0}.contact-form .fine:empty{display:none}.contact-section a:focus-visible{outline-color:#ff9774}@media(max-width:800px){.contact-layout{grid-template-columns:1fr;gap:28px}.contact-intro h2 br{display:none}.contact-channels{max-width:none}.contact-intro>p{font-size:16px}}@media(prefers-reduced-motion:reduce){.channel:hover{transform:none}}
+
+/* Contact section is adaptive too, rather than a dark island in light mode. */
+.contact-section{background:var(--section-surface);color:var(--ink);border-top:1px solid var(--line);transition:background-color .24s,color .24s}
+html[data-theme="dark"] .contact-section{background:var(--section-surface)}
+.contact-kicker,html[data-theme="dark"] .contact-kicker{color:var(--accent-text);border-color:var(--line)}
+.contact-intro>p,.channel small{color:var(--muted)}
+.channel,html[data-theme="dark"] .channel{background:var(--white);color:var(--ink);border-color:var(--line)}
+.channel-icon,html[data-theme="dark"] .channel-icon,.form-symbol{background:var(--button-soft-hover);color:var(--accent-text)}
+.channel:hover{background:var(--button-soft-hover);border-color:var(--button-border);transform:none}
+.contact-form{box-shadow:var(--card-shadow)}
+.contact-form input,.contact-form select,.contact-form textarea{background-color:var(--paper);color:var(--ink);border-color:var(--line)}
+.contact-section a:focus-visible{outline-color:var(--focus-ring)}
+
+/* Optional guided brief. It never submits the order and reuses the site's theme. */
+.brief-assistant{border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);overflow:hidden;margin-bottom:4px;scroll-margin-top:110px}
+.brief-assistant summary{padding:17px 18px;cursor:pointer;font-weight:700;line-height:1.35;display:list-item}
+.brief-assistant summary small{display:block;color:var(--muted);font-size:13px;margin-top:4px;font-weight:400}
+.brief-body{padding:0 18px 16px;display:grid;gap:14px;min-width:0}
+.brief-body h4{margin:0 0 12px;font-size:18px;letter-spacing:normal}
+.brief-body section{min-width:0}.brief-body section>label{margin-bottom:12px}
+.brief-indicator{display:flex;align-items:center;gap:12px;font-size:13px}
+.brief-indicator progress{flex:1;min-width:75px;height:7px;accent-color:var(--orange)}
+.brief-functions{border:0;padding:0;margin:12px 0;min-width:0}
+.brief-functions legend{font-size:14px;font-weight:700;margin-bottom:8px}
+.brief-functions label{display:flex!important;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.brief-functions input[type=checkbox]{width:20px!important;height:20px;flex:0 0 20px;accent-color:var(--orange)}
+.brief-recommendation{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px;overflow-wrap:anywhere}
+.brief-recommendation span{font-size:13px;color:var(--muted)}
+.brief-recommendation strong{font-size:22px;letter-spacing:normal}
+.brief-recommendation p,.brief-body p{margin:0;overflow-wrap:anywhere}
+.brief-actions{display:flex;gap:10px;flex-wrap:wrap}.brief-actions button{flex:1;min-width:0;white-space:normal}
+@media(max-width:420px){.brief-assistant summary{padding:15px}.brief-body{padding:0 12px 14px}.brief-actions{flex-direction:column}}
+
+/* Let the form own the space between visible fields, panels and actions. */
+.contact-channels{gap:var(--control-gap)}
+.contact-form{display:grid;gap:var(--control-gap);min-width:0}
+.contact-form>:is(label,.form-heading,.brief-assistant,.selected-concept,.fine,.button,#result){margin:0}
+.contact-form>.form-row{gap:var(--control-gap)}
+.contact-form>.form-row>label{margin:0;min-width:0}
+.contact-form>input[type=hidden]{display:none}
+.contact-form .form-heading{margin-bottom:4px}
+.contact-form>.button{width:100%;min-height:48px}
+.contact-form .fine:empty{display:none}
+.contact-form .consent input[type=checkbox]{min-height:20px}
+.brief-body{gap:var(--control-gap)}
+.brief-body section>label:last-child{margin-bottom:0}
+.brief-functions input[type=checkbox]{min-height:20px;margin:0}
+.brief-actions{gap:var(--control-gap)}
+.faq-list details{padding-block:var(--control-gap)}
+@media(max-width:800px){.contact-layout{gap:calc(var(--block-gap) * 1.5)}}

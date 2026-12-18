@@ -1,0 +1,23 @@
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,sans-serif;background:#f6eddf;color:#3b2f27}header{display:flex;align-items:center;justify-content:space-between;padding:20px 6%;gap:20px;border-bottom:1px solid #0002}header strong{font-size:22px;letter-spacing:.08em}nav{display:flex;gap:16px}a{color:inherit;text-decoration:none}nav a{font-size:14px;font-weight:bold}.hero-demo{min-height:440px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;padding:36px 7%}.hero-demo h1{font:normal clamp(35px,7vw,72px)/.98 Georgia,serif;letter-spacing:-.065em;margin:0 0 18px}.hero-demo p{font-size:19px;line-height:1.5}.hero-demo a{display:inline-block;background:#654734;color:white;padding:12px 19px;border-radius:8px;margin-top:10px;font-weight:bold}.visual{height:350px;border-radius:46% 46% 12px 12px;background:#d1b89d;display:grid;place-items:center;position:relative;overflow:hidden}.visual:before{content:"";width:62%;aspect-ratio:1;background:radial-gradient(circle,#eecda0 0 13%,#a86e3b 14% 28%,#e9be8a 29% 35%,#a86e3b 36% 49%,#633823 50% 60%,#f8efdb 61% 75%,#d8c7a5 76%);border-radius:50%;box-shadow:0 18px 25px #0003}.details-demo{padding:48px 7%;border-top:1px solid #0002}.details-demo h2{font-size:35px;margin:0 0 24px;letter-spacing:-.04em}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cards details{background:#fff8ed;border:1px solid #0002;padding:20px;border-radius:12px}.cards summary{font-weight:bold;cursor:pointer}.cards p{line-height:1.5}.details-demo>p{max-width:640px;line-height:1.6}.studio{background:#e0e1d6;color:#323a2e}.studio .visual{background:linear-gradient(140deg,#60786b,#bfc4aa 60%,#8d987c);border-radius:4px}.studio .visual:before{border-radius:0;background:repeating-linear-gradient(90deg,#ddd0b5 0 26px,#b5af9b 27px 30px);width:80%;height:80%;transform:skewY(-10deg)}.studio .visual:after{content:"";width:50%;height:45%;background:#51635e;border:8px solid #dbcfb8;position:absolute;transform:skewY(-10deg)}.studio .hero-demo a{background:#394839}.studio .cards details{background:#f6f6ed}.product{background:#e7e8ff;color:#292e60}.product .hero-demo h1{font-family:Arial,sans-serif;font-weight:800}.product .hero-demo a{background:#5657aa}.product .visual{background:radial-gradient(circle,#afaeee 0 45%,#d5d7ff 46%);border-radius:16px}.product .visual:before{width:50%;height:64%;background:none;border:22px solid #494780;border-bottom:0;border-radius:52% 52% 0 0;box-shadow:none;transform:rotate(-10deg)}.product .visual:after{content:"";width:20%;height:34%;border-radius:40%;background:#605daa;box-shadow:150px 0 #605daa;position:absolute;left:18%;top:46%;transform:rotate(-10deg)}.product .cards details{background:#f5f5ff}footer{padding:25px 7%;border-top:1px solid #0002;font-size:14px}a:focus-visible,summary:focus-visible{outline:3px solid #a15331;outline-offset:4px}@media(max-width:620px){header{flex-wrap:wrap}nav{gap:12px}.hero-demo{grid-template-columns:1fr;gap:18px;padding-top:24px}.visual{height:240px}.cards{grid-template-columns:1fr}.product .visual:after{box-shadow:100px 0 #605daa}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.visual{background-image:url('/photo-cafe.webp');background-size:cover;background-position:center 58%;height:clamp(280px,46vw,500px);border-radius:24px}
+.studio .visual{background-image:url('/photo-studio.webp');background-size:cover;background-position:center 50%;border-radius:12px}
+.product .visual{background-image:url('/photo-product.webp');background-size:cover;background-position:center 52%;border-radius:24px}
+.visual:before,.visual:after{display:none!important}
+.hero-demo h1{letter-spacing:-.04em;overflow-wrap:anywhere}
+.cards details{min-width:0;overflow-wrap:anywhere}
+@media(max-width:620px){.visual{height:300px}.hero-demo h1{font-size:clamp(36px,10vw,58px)}}
+
+/* Responsive gutters within the independent demo pages. */
+:root{--demo-block-gap:clamp(16px,2.5vw,24px);--demo-control-gap:12px}
+header{gap:var(--demo-block-gap)}
+nav{gap:var(--demo-control-gap);flex-wrap:wrap;min-width:0}
+.hero-demo{gap:calc(var(--demo-block-gap) * 1.5)}
+.hero-demo>div{min-width:0}
+.details-demo h2{margin-bottom:var(--demo-block-gap)}
+.cards{gap:var(--demo-block-gap)}
+.cards details p{margin-bottom:0}
+@media(max-width:620px){
+ header{gap:var(--demo-control-gap)}
+ .hero-demo{gap:var(--demo-block-gap)}
+ .details-demo{padding-block:36px}
+}

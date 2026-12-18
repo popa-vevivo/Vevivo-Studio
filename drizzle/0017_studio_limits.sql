@@ -1,0 +1,1 @@
+CREATE TABLE studio_limits (key TEXT PRIMARY KEY,window INTEGER NOT NULL,count INTEGER NOT NULL);

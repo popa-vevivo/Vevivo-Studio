@@ -1,0 +1,1 @@
+ALTER TABLE requests ADD COLUMN contact_value TEXT NOT NULL DEFAULT '';

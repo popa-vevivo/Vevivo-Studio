@@ -1,0 +1,1 @@
+CREATE TABLE studio_files (id TEXT PRIMARY KEY,request_id TEXT NOT NULL REFERENCES requests(id),name TEXT NOT NULL,mime TEXT NOT NULL,size INTEGER NOT NULL,role TEXT NOT NULL,kind TEXT NOT NULL,created_at TEXT NOT NULL);

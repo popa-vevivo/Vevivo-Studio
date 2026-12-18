@@ -1,0 +1,1 @@
+CREATE TABLE studio_users (user_id TEXT PRIMARY KEY,email TEXT NOT NULL DEFAULT '',created_at TEXT NOT NULL,last_seen TEXT NOT NULL,state TEXT NOT NULL DEFAULT 'active' CHECK(state IN ('active','restricted','blocked')));
