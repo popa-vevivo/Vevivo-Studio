@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+<title id="title">vevivo — developer portfolio</title>
+<desc id="desc">Minimal navy banner with the vevivo name, a mint accent, and a geometric monogram.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101b2a"/><stop offset="1" stop-color="#081018"/></linearGradient></defs>
+<rect width="1200" height="320" rx="24" fill="url(#bg)"/>
+<path d="M44 40h1112M44 280h1112" stroke="#253141"/>
+<circle cx="62" cy="66" r="4" fill="#9eebc8"/>
+<text x="78" y="71" fill="#aebccb" font-family="Arial, sans-serif" font-size="13" letter-spacing="3">BAGDAN / DEVELOPER PORTFOLIO</text>
+<text x="56" y="204" fill="#f0f5fa" font-family="Arial, sans-serif" font-weight="700" font-size="112" letter-spacing="-6">vevivo</text>
+<text x="62" y="250" fill="#aebccb" font-family="Arial, sans-serif" font-size="18">Web development · Python apps · Learning by building</text>
+<rect x="944" y="90" width="148" height="148" rx="30" fill="#11282a" stroke="#2c4d4b"/>
+<path d="m974 128 36 72 50-88" fill="none" stroke="#9eebc8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1140" cy="250" r="5" fill="#9eebc8"/>
+</svg>
