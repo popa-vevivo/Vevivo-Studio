@@ -102,4 +102,4 @@ Telegram также можно настроить через администр�
 
 **Vevivo Studio** — разработка сайтов в Ташкенте и дистанционно.
 
-[Сайт](https://vevivo.cc.cd) · [Telegram](https://t.me/vevivo_studio)
+[Сайт](https://vevivo.cc.cd) · [Telegram](https://t.me/vevivo_studio) · [vevivo @vevivo](https://vevivo.calmcivet257.chatgpt.site/app#user=vevivo)
