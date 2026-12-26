@@ -21,7 +21,8 @@ for(const [route,item] of Object.entries(assets))if(item[0].startsWith('text/htm
  item[1]=item[1].replace(/\b(src|href)="(\/?[a-zA-Z0-9.-]+\.(?:js|css))"/g,(_,attr,path)=>attr+'="'+(path.startsWith('/')?path:'/'+path)+'?v='+version+'"');
 }
 
+const agentModules=['intake.mjs','leads.mjs'].map(file=>fs.readFileSync('worker/'+file,'utf8').replace(/^import [^\n]+\n/gm,'').replace(/^export /gm,'')).join('\n');
 fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist/server',{recursive:true});
-fs.writeFileSync('dist/server/index.js','const SITE_ORIGIN='+JSON.stringify(ORIGIN)+';\nconst ASSETS='+JSON.stringify(assets)+';\n'+fs.readFileSync('worker/google-auth.js','utf8')+'\n'+fs.readFileSync('worker/crm.js','utf8')+'\n'+fs.readFileSync('worker/project-workflow.js','utf8')+'\n'+fs.readFileSync('worker/studio.js','utf8')+'\n'+fs.readFileSync('worker/moderation.js','utf8')+'\n'+fs.readFileSync('worker/agents.js','utf8')+'\n'+fs.readFileSync('worker/server.js','utf8'));
+fs.writeFileSync('dist/server/index.js','const SITE_ORIGIN='+JSON.stringify(ORIGIN)+';\nconst ASSETS='+JSON.stringify(assets)+';\n'+fs.readFileSync('worker/google-auth.js','utf8')+'\n'+fs.readFileSync('worker/crm.js','utf8')+'\n'+fs.readFileSync('worker/project-workflow.js','utf8')+'\n'+fs.readFileSync('worker/studio.js','utf8')+'\n'+fs.readFileSync('worker/moderation.js','utf8')+'\n'+agentModules+'\n'+fs.readFileSync('worker/agents.js','utf8')+'\n'+fs.readFileSync('worker/server.js','utf8'));
 
 console.log('Worker and '+Object.keys(assets).length+' routes built.');

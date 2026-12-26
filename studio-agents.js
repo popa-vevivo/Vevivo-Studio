@@ -109,7 +109,8 @@
     try{await api('/api/admin/agents','PATCH',{id:lead.id});await loadAdmin();}
     catch{adminStatus.textContent='Не удалось убрать заявку в архив.';archive.disabled=false;}
    });
-   item.append(element('h4',lead.title),element('small',lead.published,'fine'),element('p',lead.summary),element('p','Черновик отклика: '+lead.reply,'agent-line'),source,archive);
+   const meta=[lead.published,lead.profile?.label,lead.profile?.budget,lead.profile?.urgent?'Срочно':''].filter(Boolean).join(' · ');
+   item.append(element('h4',lead.title),element('small',meta,'fine'),element('p',lead.summary),element('p','Черновик отклика: '+lead.reply,'agent-line'),source,archive);
    return item;
   }));
   if(!leads.length)list.append(element('p','Пока подходящих заказов нет.','fine'));
@@ -117,8 +118,9 @@
   drafts.replaceChildren(...threads.map(thread=>{
    const {draft}=thread;
    const card=element('article',undefined,'agent-card');
-   card.append(element('h4',draft.ready?'ТЗ готово':'Требования уточняются'),element('small',new Date(thread.updated_at).toLocaleString()+(thread.telegram?' · Telegram':''),'fine'),element('p',draft.summary,'agent-line'));
+   card.append(element('h4',draft.needsHuman?'Клиент просит специалиста':draft.ready?'ТЗ готово':'Требования уточняются'),element('small',new Date(thread.updated_at).toLocaleString()+(thread.telegram?' · Telegram':''),'fine'),element('p',draft.summary,'agent-line'));
    if(draft.estimate)card.append(element('p','Предварительная смета: '+new Intl.NumberFormat('ru-RU').format(draft.estimate.total)+' UZS'));
+   if(draft.details?.assessment)card.append(element('p','Сложные функции требуют отдельной оценки.','fine'));
    if(draft.budget)card.append(element('p','Бюджет клиента: '+draft.budget));
    if(draft.deadline)card.append(element('p','Желаемый срок: '+draft.deadline));
    return card;

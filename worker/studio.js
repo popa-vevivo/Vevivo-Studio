@@ -260,9 +260,9 @@ async function setTelegramMenus(cfg,oldChat=''){
 function publicBotMessage(chat,restricted=false){
  return {chat_id:chat,text:(restricted?'Административные команды доступны только привязанному аккаунту.\n\n':'')+'Добро пожаловать в Vevivo Studio! Создаём сайты для бизнеса. Посмотрите примеры, рассчитайте стоимость или оставьте заявку на сайте.',link_preview_options:{is_disabled:true},reply_markup:{inline_keyboard:[[{text:'Сайт Vevivo',url:SITE_ORIGIN+'/'}],[{text:'Рассчитать стоимость',url:SITE_ORIGIN+'/#calculator'}],[{text:'Оставить заявку',url:SITE_ORIGIN+'/#contact'}]]}};
 }
-async function publicTelegramRate(env,cfg,chat,owner=false){
+async function publicTelegramRate(env,cfg,chat,owner=false,agent=false){
  const window=Math.floor(Date.now()/60000)*60;
- for(const [suffix,max] of (owner?[['owner:'+chat,40]]:[['public:'+chat,5],['public:all',60]])){
+ for(const [suffix,max] of (owner?[['owner:'+chat,40]]:[[agent?'intake:'+chat:'public:'+chat,agent?10:5],['public:all',60]])){
   const key=await digest(cfg.webhookSecret+':'+window+':'+suffix);
   const row=await env.DB.prepare('INSERT INTO studio_limits(key,window,count) VALUES (?,?,1) ON CONFLICT(key) DO UPDATE SET count=count+1 RETURNING count').bind(key,window).first();
   if(Number(row?.count||1)>max)return false;
@@ -316,7 +316,10 @@ async function telegramWebhook(request,env,ctx){
  const now=new Date().toISOString(),insert=await env.DB.prepare('INSERT OR IGNORE INTO studio_telegram_updates(id,created_at) VALUES (?,?)').bind(key,now).run();
  if(!insert.meta?.changes)return j({ok:true});
  try{
-  if(!await publicTelegramRate(env,cfg,chat,owner))return j({ok:true});
+  if(!await publicTelegramRate(env,cfg,chat,owner,agentMessage)){
+   if(agentMessage)return j({method:'sendMessage',chat_id:chat,text:agentLocales[agentLanguage(msg.from?.language_code)].limit});
+   return j({ok:true});
+  }
   if(owner)await setSetting(env,'telegram_last_inbound',{at:now,command}).run();
   // Use Telegram's documented webhook response to reply directly without a second HTTP request.
   let reply=agentMessage?await agentTelegramReply(env,ctx,msg,cfg,command,parts,update.update_id):null;

@@ -81,7 +81,13 @@ try{
  assert.equal(webHistory.telegramLinked,true);
  assert.equal(webHistory.messages[1].question,'Нужно меню и форма заявки');
  const extra={id:crypto.randomUUID(),message:'Добавьте адрес'};
- assert.match((await (await http('/api/assistant',client,'POST',extra)).json()).reply,/Дополнение/);
+ assert.match((await (await http('/api/assistant',client,'POST',extra)).json()).reply,/Обновил бриф/);
+ const corrected=await telegram(30,456789012,'Уберите форму заявки');
+ assert.match((await corrected.json()).text,/510[\s\u00a0]000 UZS/);
+ const escalated=await telegram(31,456789012,'Можно с менеджером?');
+ assert.match((await escalated.json()).text,/специалистом/);
+ await settle();
+ assert.ok(sent.some(body=>body.text.includes('Клиент попросил связаться со специалистом')));
  assert.match((await (await telegram(5,567890123,'/project')).json()).text,/автоматический помощник/);
  assert.match((await (await telegram(6,567890123,'Хочу лендинг')).json()).text,/Какие разделы/);
  const reverse=(await (await telegram(7,567890123,'/link')).json()).text.split('=')[1];
@@ -106,6 +112,10 @@ try{
  assert.equal(dashboard.leads.length,1);
  assert.equal(dashboard.leads[0].url,leadUrl);
  assert.equal(dashboard.threads.length,3);
+ const correctedDraft=dashboard.threads.find(thread=>thread.draft.needsHuman).draft;
+ assert.equal(correctedDraft.estimate.total,510000);
+ assert.equal(dashboard.leads[0].profile.kind,'landing');
+
  assert.equal(sent.filter(body=>body.text.includes('Заказ для кофейни')).length,1);
  assert.match((await (await telegram(8,Number(bot.chat),'/leads')).json()).text,/Заказ для кофейни/);
  assert.equal((await http('/api/admin/agents',owner,'PATCH',{id:dashboard.leads[0].id})).status,200);
