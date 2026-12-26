@@ -4,7 +4,7 @@
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <meta name="robots" content="noindex"><title>Vevivo Studio: Кабинет</title>
  <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/contact.css"><link rel="stylesheet" href="/dashboard.css">
- <script src="/translations.js" defer></script><script src="/enhance.js" defer></script><script src="/account.js" defer></script>
+ <script src="/translations.js" defer></script><script src="/enhance.js" defer></script><script src="/studio-agents.js" defer></script><script src="/account.js" defer></script>
 </head>
 <body>
 <header class="header wrap"><a class="brand" href="/" aria-label="Vevivo Studio"><span class="mark">v</span>vevivo<span class="dot">.</span></a><div class="header-tools"><a class="account-link" href="/">На главную</a><select id="lang" aria-label="Язык"><option value="ru">RU</option><option value="uz">UZ</option><option value="en">EN</option></select><button class="theme-switch" id="theme" aria-label="Переключить тему">☾</button></div></header>
@@ -18,6 +18,14 @@
  </section>
  <section id="signed-in" hidden>
   <div class="account-identity crm-identity"><div><span id="user-role"></span><span id="user-email"></span></div><div class="crm-tools"><button type="button" class="crm-secondary" id="refresh-projects">Обновить</button><button type="button" id="logout" class="logout-button">Выйти</button></div></div>
+  <details class="crm-panel" id="studio-assistant" hidden>
+   <summary data-agent-text="heading">Обсудить проект с ИИ</summary>
+   <p class="fine"><span data-agent-text="notice">ИИ-помощник уточнит задачу и предложит предварительную смету. Сообщения обрабатываются OpenAI. Не отправляйте пароли, документы и платёжные данные.</span> <a href="/privacy" class="text-link" data-agent-text="privacy">Конфиденциальность</a></p>
+   <div class="crm-events" id="agent-conversation" role="log" aria-live="polite"></div>
+   <form id="agent-message-form"><label class="crm-field"><span data-agent-text="message">Расскажите о проекте</span><textarea name="message" rows="3" maxlength="1600" required></textarea></label><button class="button dark" type="submit" data-agent-text="submit">Отправить</button></form>
+   <p id="agent-client-status" class="fine" role="status"></p>
+   <div class="crm-tools"><button id="agent-client-refresh" type="button" class="crm-secondary" data-agent-text="refresh">Обновить чат</button><button id="agent-telegram-link" type="button" class="crm-secondary" data-agent-text="link" hidden>Продолжить в Telegram</button><a id="agent-telegram-open" class="text-link" target="_blank" rel="noopener noreferrer" data-agent-text="open" hidden>Открыть Telegram</a><span id="agent-telegram-connected" class="fine" data-agent-text="linked" hidden>Telegram привязан</span></div>
+  </details>
   <details class="crm-panel crm-profile"><summary>Профиль</summary><p id="guest-info" hidden>Гостевой кабинет доступен только в этом браузере. <a href="/account?upgrade=1" class="text-link">Привязать к Google</a></p><form id="profile-form"><label class="crm-field">Имя<input name="name" required maxlength="100"></label><button class="button dark" type="submit">Сохранить профиль</button></form><p id="profile-status" role="status"></p><button id="delete-data" class="button outline" type="button">Удалить мои данные</button></details><details class="crm-panel crm-security" id="security-panel" hidden><summary>Безопасность аккаунта</summary>
   <p class="fine">Проверяйте, где открыт ваш кабинет. Можно завершить другие сеансы, не выходя из текущего. Сайт не хранит пароли Google и не показывает IP-адреса устройств.</p>
   <div class="crm-tools"><button type="button" class="button outline" id="sessions-refresh">Обновить список</button><button type="button" class="button dark" id="sessions-revoke-all" disabled>Завершить другие сеансы</button></div>
@@ -30,6 +38,13 @@
     <article><span>Завершено</span><strong id="stat-completed">-</strong></article>
     <article><span>Новые уведомления</span><strong id="stat-unread">-</strong></article>
    </div>
+   <details id="studio-agents" class="crm-panel" hidden>
+    <summary>ИИ-агенты студии</summary>
+    <div class="crm-tools"><button id="agent-discover" type="button" class="button outline" disabled>Искать заявки</button><button id="agent-admin-refresh" type="button" class="crm-secondary">Обновить</button></div>
+    <p id="agent-admin-status" class="fine" role="status"></p>
+    <h3>Найденные заказы</h3><div id="agent-leads"></div>
+    <h3>ТЗ и предварительные сметы</h3><div id="agent-drafts"></div>
+   </details>
    <details id="project-overview" class="crm-panel">
     <summary>Управление заказами</summary>
     <div class="crm-panel-head overview-controls"><div class="overview-tabs"><button id="overview-board" type="button" class="button outline" aria-pressed="true">Доска заказов</button><button id="overview-calendar" type="button" class="button outline" aria-pressed="false">Календарь сроков</button></div><a href="/api/admin/orders.csv" class="button outline" download>Экспорт заявок (CSV)</a></div>

@@ -307,7 +307,11 @@ async function telegramWebhook(request,env,ctx){
  if(!Number.isSafeInteger(update.update_id)||!msg||msg.chat?.type!=='private'||!/^\d{1,20}$/.test(chat)||String(msg.from?.id)!==chat||msg.from?.is_bot||typeof msg.text!=='string')return j({ok:true});
  const parts=msg.text.trim().split(/\s+/),command=parts[0].split('@')[0];
  const owner=chat===cfg.chat;
- if(![...publicTelegramMenu,...telegramMenu].some(x=>'/'+x.command===command))return j({ok:true});
+ const knownCommand=[...publicTelegramMenu,...telegramMenu].some(x=>'/'+x.command===command);
+ const agentEnabled=agentConfigured(env);
+ const agentCommand=['/project','/link','/forget','/leads'].includes(command);
+ const agentMessage=agentEnabled&&(!command.startsWith('/')||agentCommand||command==='/start'&&/^ag_[a-f0-9]{40}$/.test(parts[1]||''));
+ if(!knownCommand&&!agentMessage)return j({ok:true});
  const key=await digest(cfg.webhookSecret+':'+update.update_id);
  const now=new Date().toISOString(),insert=await env.DB.prepare('INSERT OR IGNORE INTO studio_telegram_updates(id,created_at) VALUES (?,?)').bind(key,now).run();
  if(!insert.meta?.changes)return j({ok:true});
@@ -315,19 +319,22 @@ async function telegramWebhook(request,env,ctx){
   if(!await publicTelegramRate(env,cfg,chat,owner))return j({ok:true});
   if(owner)await setSetting(env,'telegram_last_inbound',{at:now,command}).run();
   // Use Telegram's documented webhook response to reply directly without a second HTTP request.
-  let reply=null;
+  let reply=agentMessage?await agentTelegramReply(env,ctx,msg,cfg,command,parts,update.update_id):null;
+  if(!reply&&!knownCommand)return j({ok:true});
   if(command==='/start'&&/^rb_[0-9a-f]{24}$/.test(parts[1]||''))reply=await acceptRebind(env,cfg,chat,parts[1]);
   if(!reply){
    if(!owner){
     reply=publicBotMessage(chat,!publicTelegramMenu.some(x=>'/'+x.command===command));
     if(command==='/ping')reply.text='Связь с сайтом работает. Этот Telegram-аккаунт не является получателем уведомлений студии. Если вы владелец, откройте кабинет и выберите «Сменить получателя уведомлений».';
     if(command==='/help')reply.text='Чтобы заказать сайт, откройте страницу студии, выберите услугу и оставьте заявку. /site - сайт, /ping - проверка связи.';
+    if(agentEnabled&&['/start','/help','/site'].includes(command))reply.text+='\n\n/project — обсудить проект с ИИ-помощником.';
    }else if(command==='/site'){
     reply=publicBotMessage(chat);
    }else if(command==='/alerts'){
     reply=await telegramAlertDigest(env,chat);if(ctx?.waitUntil)ctx.waitUntil(maybeRetryTelegram(env).catch(()=>{}));
    }else{
     let message='Vevivo Studio\n\n/start или /help - меню команд\n/status - новые заявки и непрочитанные уведомления\n/admin - открыть кабинет\n/ping - проверить связь\n/inbox - новые события и очередь\n/alerts - ожидающие уведомления и ссылки\n/site - открыть сайт';
+    if(agentEnabled&&['/start','/help'].includes(command))message+='\n/leads — найденные заказы';
     if(command==='/ping')message='Vevivo Studio: связь с сайтом работает. Этот чат подтверждён как получатель уведомлений. Автоматическая отправка проверяется отдельно в админ-панели.';
     if(command==='/admin')message='Панель управления Vevivo Studio. Для входа потребуется аккаунт администратора.';
     if(command==='/status'||command==='/inbox'){
@@ -520,7 +527,7 @@ async function studioApi(request,env,url,user,ctx){
   try{
   const files=await env.DB.prepare('SELECT f.id,f.request_id FROM studio_files f JOIN requests r ON r.id=f.request_id WHERE r.user_id=?').bind(user.id).all();
   if(env.BUCKET)for(const f of files.results)await env.BUCKET.delete('projects/'+f.request_id+'/'+f.id);
-  await env.DB.batch(['studio_design_versions','studio_project_notes','studio_files','studio_reviews','project_events'].map(t=>env.DB.prepare('DELETE FROM '+t+' WHERE request_id IN (SELECT id FROM requests WHERE user_id=?)').bind(user.id)).concat(['notification_log','telegram_outbox'].map(t=>env.DB.prepare('DELETE FROM '+t+' WHERE project_id IN (SELECT id FROM requests WHERE user_id=?)').bind(user.id)),[env.DB.prepare('DELETE FROM requests WHERE user_id=?').bind(user.id),env.DB.prepare('DELETE FROM studio_profiles WHERE user_id=?').bind(user.id),env.DB.prepare('DELETE FROM studio_activity WHERE user_id=?').bind(user.id),env.DB.prepare('DELETE FROM studio_public_reviews WHERE user_id=?').bind(user.id),env.DB.prepare('DELETE FROM studio_users WHERE user_id=?').bind(user.id),...(user.guest?[]:[env.DB.prepare('DELETE FROM google_sessions WHERE google_sub=?').bind(user.id.slice(7))])]));
+  await env.DB.batch(['studio_design_versions','studio_project_notes','studio_files','studio_reviews','project_events'].map(t=>env.DB.prepare('DELETE FROM '+t+' WHERE request_id IN (SELECT id FROM requests WHERE user_id=?)').bind(user.id)).concat(['notification_log','telegram_outbox'].map(t=>env.DB.prepare('DELETE FROM '+t+' WHERE project_id IN (SELECT id FROM requests WHERE user_id=?)').bind(user.id)),[env.DB.prepare('DELETE FROM requests WHERE user_id=?').bind(user.id),env.DB.prepare('DELETE FROM studio_profiles WHERE user_id=?').bind(user.id),env.DB.prepare('DELETE FROM studio_agent_threads WHERE user_id=?').bind(user.id),env.DB.prepare('DELETE FROM studio_activity WHERE user_id=?').bind(user.id),env.DB.prepare('DELETE FROM studio_public_reviews WHERE user_id=?').bind(user.id),env.DB.prepare('DELETE FROM studio_users WHERE user_id=?').bind(user.id),...(user.guest?[]:[env.DB.prepare('DELETE FROM google_sessions WHERE google_sub=?').bind(user.id.slice(7))])]));
   if(requiresRedaction)await redactPrivateBackups(env,user.id,results.map(r=>r.id));return j({ok:true,deleted:results.length});
   }finally{if(lease)await releaseSettingLease(env,'backup_action_lock',lease);}
  }

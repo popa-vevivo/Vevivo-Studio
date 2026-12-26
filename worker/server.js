@@ -59,6 +59,7 @@ async function api(request,env,url,ctx){
    if(user.state==='restricted')return error('Account is restricted',403);
    if(!(await actorRate(env,user,'mutation',65,600)))return error('Too many requests',429);
  }
+ const agents=await studioAgentsApi(request,env,url,user,ctx);if(agents)return agents;
  const security=await sessionSecurityApi(request,env,url,user);if(security)return security;
  const moderation=await moderationApi(request,env,url,user);if(moderation)return moderation;
  const extra=await studioApi(request,env,url,user,ctx);if(extra)return extra;
@@ -144,4 +145,7 @@ function securityHeaders(response,request){
  }else if(!headers.has('Referrer-Policy'))headers.set('Referrer-Policy','strict-origin-when-cross-origin');
  return response;
 }
-export default {async fetch(request,env,ctx){return securityHeaders(await handleRequest(request,env,ctx),request);}};
+export default {
+ async fetch(request,env,ctx){return securityHeaders(await handleRequest(request,env,ctx),request);},
+ scheduled(_event,env,ctx){ctx.waitUntil(discoverStudioLeads(env));}
+};

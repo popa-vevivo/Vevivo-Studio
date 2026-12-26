@@ -258,7 +258,9 @@ async function enterAccount(identity){
  if(!user.guest&&['home','contact'].includes(nextPage)){location.replace(window.vevivoPublicHref?.(nextContact?'/#contact':'/')||(nextContact?'/#contact':'/'));return}
  admin=user.admin===true;$('#signed-in').hidden=false;$('#user-email').textContent=user.guest?tr('Гостевой кабинет'):user.email||'';$('#guest-info').hidden=!user.guest;$('#delete-data').hidden=admin;$('#security-panel').hidden=!!user.guest;$('#site-review-panel').hidden=admin||!!user.guest;$('#site-review-form').querySelector('button').disabled=!!user.restricted;$('#user-role').textContent=tr(admin?'Администратор':'Клиент');
  $('#account-title').textContent=tr(admin?'Панель управления':'Личный кабинет');$('#requests-heading').textContent=tr(admin?'Все заявки':'Мои заявки');
- if(admin){$('#admin-dashboard').hidden=false;try{const p=await requestJson('/api/prices');for(const k of Object.keys(p.prices))if($('#price-form').elements[k])$('#price-form').elements[k].value=p.prices[k];}catch{}}
+ if(admin)$('#admin-dashboard').hidden=false;
+ document.dispatchEvent(new CustomEvent('studio-account-ready',{detail:user}));
+ if(admin){try{const p=await requestJson('/api/prices');for(const k of Object.keys(p.prices))if($('#price-form').elements[k])$('#price-form').elements[k].value=p.prices[k];}catch{}}
  try{const profile=await requestJson('/api/profile');$('#profile-form').elements.name.value=profile.name||'';}catch{}
  if(admin){loadSettings();loadTelegram();loadReviews();loadUsers();if(location.hash==='#telegram-bot'||nextPage==='telegram')openTelegramPanel();}else if(!user.guest){loadSiteReview();if(nextPage==='review')$('#site-review-panel').scrollIntoView({block:'start'});}
  await refreshProjects(true);
