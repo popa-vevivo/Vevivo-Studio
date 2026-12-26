@@ -245,3 +245,7 @@ html[data-theme=dark] .overview-tabs button[aria-pressed=true]{background:var(--
  .crm-page .crm-tools{justify-content:flex-start}
  .crm-identity .crm-tools{justify-content:space-between}
 }
+
+.agent-line{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+.agent-card{overflow-wrap:anywhere;border-top:1px solid var(--line);padding:12px 0;display:grid;gap:6px;justify-items:start}
+.agent-card h4,.agent-card p{margin:0}

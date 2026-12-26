@@ -18,3 +18,8 @@ bucket_name = "YOUR_R2_BUCKET_NAME"
 
 # Set ADMIN_EMAIL, GOOGLE_CLIENT_ID and STUDIO_STORAGE_KEY as server-side secrets/bindings.
 # Never commit actual credentials or a populated local configuration.
+
+[triggers]
+crons = ["15 */6 * * *"]
+
+# Set STUDIO_OPENAI_API_KEY as a Worker secret to enable the studio agents.
