@@ -36,6 +36,7 @@ async function readJson(request,max=14000){
 async function api(request,env,url,ctx){
  const path=url.pathname, method=request.method;
  if(path==='/api/telegram/webhook')return telegramWebhook(request,env,ctx);
+ if(path==='/api/leads/import')return studioLeadImport(request,env);
  if(env.DB&&!(await rateLimit(env,request,'api',180,60)))return error('Too many requests',429);
  if(path.startsWith('/api/auth/')){
    if(path==='/api/auth/google'&&!(await rateLimit(env,request,'login',30,3600)))return error('Too many login attempts',429);
@@ -145,7 +146,4 @@ function securityHeaders(response,request){
  }else if(!headers.has('Referrer-Policy'))headers.set('Referrer-Policy','strict-origin-when-cross-origin');
  return response;
 }
-export default {
- async fetch(request,env,ctx){return securityHeaders(await handleRequest(request,env,ctx),request);},
- scheduled(_event,env,ctx){ctx.waitUntil(discoverStudioLeads(env));}
-};
+export default {async fetch(request,env,ctx){return securityHeaders(await handleRequest(request,env,ctx),request);}};

@@ -19,8 +19,8 @@
  <section id="signed-in" hidden>
   <div class="account-identity crm-identity"><div><span id="user-role"></span><span id="user-email"></span></div><div class="crm-tools"><button type="button" class="crm-secondary" id="refresh-projects">Обновить</button><button type="button" id="logout" class="logout-button">Выйти</button></div></div>
   <details class="crm-panel" id="studio-assistant" hidden>
-   <summary data-agent-text="heading">Обсудить проект с ИИ</summary>
-   <p class="fine"><span data-agent-text="notice">ИИ-помощник уточнит задачу и предложит предварительную смету. Сообщения обрабатываются OpenAI. Не отправляйте пароли, документы и платёжные данные.</span> <a href="/privacy" class="text-link" data-agent-text="privacy">Конфиденциальность</a></p>
+   <summary data-agent-text="heading">Обсудить проект с помощником</summary>
+   <p class="fine"><span data-agent-text="notice">Помощник уточнит задачу и предложит предварительную смету. Не отправляйте пароли, документы и платёжные данные.</span> <a href="/privacy" class="text-link" data-agent-text="privacy">Конфиденциальность</a></p>
    <div class="crm-events" id="agent-conversation" role="log" aria-live="polite"></div>
    <form id="agent-message-form"><label class="crm-field"><span data-agent-text="message">Расскажите о проекте</span><textarea name="message" rows="3" maxlength="1600" required></textarea></label><button class="button dark" type="submit" data-agent-text="submit">Отправить</button></form>
    <p id="agent-client-status" class="fine" role="status"></p>
@@ -39,8 +39,8 @@
     <article><span>Новые уведомления</span><strong id="stat-unread">-</strong></article>
    </div>
    <details id="studio-agents" class="crm-panel" hidden>
-    <summary>ИИ-агенты студии</summary>
-    <div class="crm-tools"><button id="agent-discover" type="button" class="button outline" disabled>Искать заявки</button><button id="agent-admin-refresh" type="button" class="crm-secondary">Обновить</button></div>
+    <summary>Агенты студии</summary>
+    <div class="crm-tools"><button id="agent-admin-refresh" type="button" class="crm-secondary">Обновить</button></div>
     <p id="agent-admin-status" class="fine" role="status"></p>
     <h3>Найденные заказы</h3><div id="agent-leads"></div>
     <h3>ТЗ и предварительные сметы</h3><div id="agent-drafts"></div>

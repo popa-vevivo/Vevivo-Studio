@@ -327,7 +327,7 @@ async function telegramWebhook(request,env,ctx){
     reply=publicBotMessage(chat,!publicTelegramMenu.some(x=>'/'+x.command===command));
     if(command==='/ping')reply.text='Связь с сайтом работает. Этот Telegram-аккаунт не является получателем уведомлений студии. Если вы владелец, откройте кабинет и выберите «Сменить получателя уведомлений».';
     if(command==='/help')reply.text='Чтобы заказать сайт, откройте страницу студии, выберите услугу и оставьте заявку. /site - сайт, /ping - проверка связи.';
-    if(agentEnabled&&['/start','/help','/site'].includes(command))reply.text+='\n\n/project — обсудить проект с ИИ-помощником.';
+    if(agentEnabled&&['/start','/help','/site'].includes(command))reply.text+='\n\n/project — обсудить проект с помощником.';
    }else if(command==='/site'){
     reply=publicBotMessage(chat);
    }else if(command==='/alerts'){

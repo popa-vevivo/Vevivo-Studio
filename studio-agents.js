@@ -7,17 +7,16 @@
  const linkButton=document.querySelector('#agent-telegram-link');
  const linkAnchor=document.querySelector('#agent-telegram-open');
  const refreshButton=document.querySelector('#agent-client-refresh');
- const searchButton=document.querySelector('#agent-discover');
  const adminStatus=document.querySelector('#agent-admin-status');
  const translations={
-  ru:{heading:'Обсудить проект с ИИ',notice:'ИИ-помощник уточнит задачу и предложит предварительную смету. Сообщения обрабатываются OpenAI. Не отправляйте пароли, документы и платёжные данные.',privacy:'Конфиденциальность',message:'Расскажите о проекте',submit:'Отправить',refresh:'Обновить чат',link:'Продолжить в Telegram',open:'Открыть Telegram',linked:'Telegram привязан',loading:'Помощник готовит ответ…',missing:'Помощник временно недоступен. Попробуйте ещё раз.',limit:'Достигнут лимит сообщений. Попробуйте позже.',busy:'Предыдущее сообщение ещё обрабатывается.',invalid:'Ссылка истекла или кабинет уже связан с другим разговором.',you:'Вы',assistant:'ИИ-помощник'},
-  en:{heading:'Discuss a project with AI',notice:'The AI assistant will clarify the brief and prepare a preliminary estimate. OpenAI processes messages. Keep passwords, identity documents and payment details out of this chat.',privacy:'Privacy',message:'Tell us about the project',submit:'Send',refresh:'Refresh conversation',link:'Continue in Telegram',open:'Open Telegram',linked:'Telegram linked',loading:'The assistant is preparing a reply…',missing:'The assistant is temporarily unavailable. Try again.',limit:'The message limit has been reached. Try again later.',busy:'Your previous message is still being processed.',invalid:'The link expired or this account is linked to a different conversation.',you:'You',assistant:'AI assistant'},
-  uz:{heading:'Loyihani sun’iy intellekt bilan muhokama qilish',notice:'Yordamchi vazifani aniqlashtiradi va dastlabki smetani tayyorlaydi. Xabarlar OpenAI orqali qayta ishlanadi. Parol, hujjat va to‘lov ma’lumotlarini yubormang.',privacy:'Maxfiylik',message:'Loyiha haqida yozing',submit:'Yuborish',refresh:'Suhbatni yangilash',link:'Telegram’da davom etish',open:'Telegram’ni ochish',linked:'Telegram ulandi',loading:'Yordamchi javob tayyorlamoqda…',missing:'Yordamchi vaqtincha ishlamayapti. Qayta urinib ko‘ring.',limit:'Xabarlar limiti tugadi. Keyinroq urinib ko‘ring.',busy:'Avvalgi xabar qayta ishlanmoqda.',invalid:'Havola eskirgan yoki kabinet boshqa suhbatga ulangan.',you:'Siz',assistant:'Sun’iy intellekt yordamchisi'}
+  ru:{heading:'Обсудить проект с помощником',notice:'Помощник уточнит задачу и предложит предварительную смету. Не отправляйте пароли, документы и платёжные данные.',privacy:'Конфиденциальность',message:'Расскажите о проекте',submit:'Отправить',refresh:'Обновить чат',link:'Продолжить в Telegram',open:'Открыть Telegram',linked:'Telegram привязан',loading:'Помощник готовит ответ…',missing:'Помощник временно недоступен. Попробуйте ещё раз.',limit:'Достигнут лимит сообщений. Попробуйте позже.',busy:'Предыдущее сообщение ещё обрабатывается.',invalid:'Ссылка истекла или кабинет уже связан с другим разговором.',you:'Вы',assistant:'Помощник'},
+  en:{heading:'Discuss a project with the assistant',notice:'The assistant will clarify the brief and prepare a preliminary estimate. Keep passwords, identity documents and payment details out of this chat.',privacy:'Privacy',message:'Tell us about the project',submit:'Send',refresh:'Refresh conversation',link:'Continue in Telegram',open:'Open Telegram',linked:'Telegram linked',loading:'The assistant is preparing a reply…',missing:'The assistant is temporarily unavailable. Try again.',limit:'The message limit has been reached. Try again later.',busy:'Your previous message is still being processed.',invalid:'The link expired or this account is linked to a different conversation.',you:'You',assistant:'Assistant'},
+  uz:{heading:'Loyihani yordamchi bilan muhokama qilish',notice:'Yordamchi vazifani aniqlashtiradi va dastlabki smetani tayyorlaydi. Parol, hujjat va to‘lov ma’lumotlarini yubormang.',privacy:'Maxfiylik',message:'Loyiha haqida yozing',submit:'Yuborish',refresh:'Suhbatni yangilash',link:'Telegram’da davom etish',open:'Telegram’ni ochish',linked:'Telegram ulandi',loading:'Yordamchi javob tayyorlamoqda…',missing:'Yordamchi vaqtincha ishlamayapti. Qayta urinib ko‘ring.',limit:'Xabarlar limiti tugadi. Keyinroq urinib ko‘ring.',busy:'Avvalgi xabar qayta ishlanmoqda.',invalid:'Havola eskirgan yoki kabinet boshqa suhbatga ulangan.',you:'Siz',assistant:'Yordamchi'}
  };
  const locale=()=>Object.hasOwn(translations,document.documentElement.lang)?document.documentElement.lang:'ru';
  const t=key=>translations[locale()][key];
  let sendPending=false,turnId='',turnText='',current=null,shownHistory='',clientLoad=0;
- let adminLoad=0,adminSearchPending=false;
+ let adminLoad=0;
  const element=(tag,text,className)=>{
   const node=document.createElement(tag);
   if(text!==undefined)node.textContent=text;
@@ -96,11 +95,8 @@
   finally{linkButton.disabled=false;}
  });
  function renderAdmin(data){
-  const {leads,threads,discovery,enabled}=data;
-  searchButton.disabled=!enabled||adminSearchPending;
-  if(!enabled)adminStatus.textContent='Агенты ждут настройки ключа OpenAI на сервере.';
-  else if(discovery)adminStatus.textContent=(discovery.ok?'Последний поиск успешно завершён':'Последний поиск завершился с ошибкой')+' · '+new Date(discovery.at).toLocaleString();
-  else adminStatus.textContent='Поиск запускается автоматически каждые 6 часов.';
+  const {leads,threads,discovery}=data;
+  adminStatus.textContent=discovery?'Последняя подборка · '+new Date(discovery.at).toLocaleString():'Первой подборки пока нет.';
   const list=document.querySelector('#agent-leads');
   list.replaceChildren(...leads.map(lead=>{
    const item=element('article',undefined,'agent-card');
@@ -133,23 +129,9 @@
   const seq=++adminLoad;
   try{
    const result=await api('/api/admin/agents');
-   if(seq===adminLoad&&!adminSearchPending)renderAdmin(result);
+   if(seq===adminLoad)renderAdmin(result);
   }catch{if(seq===adminLoad)adminStatus.textContent='Не удалось загрузить данные агентов.';}
  }
- searchButton.addEventListener('click',async ()=>{
-  adminSearchPending=true;
-  searchButton.disabled=true;
-  adminStatus.textContent='Идёт поиск заказов…';
-  try{
-   await api('/api/admin/agents','POST',{});
-   adminSearchPending=false;
-   await loadAdmin();
-  }catch(e){
-   adminStatus.textContent=e.status===409?'Поиск уже выполняется. Обновите список позже.':e.status===429?'Достигнут лимит поиска.':'Не удалось завершить поиск.';
-   adminSearchPending=false;
-   searchButton.disabled=false;
-  }
- });
  document.querySelector('#agent-admin-refresh').addEventListener('click',loadAdmin);
  document.addEventListener('vevivo-language',()=>{
   for(const node of client.querySelectorAll('[data-agent-text]'))node.textContent=t(node.dataset.agentText);
