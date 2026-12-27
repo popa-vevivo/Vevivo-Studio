@@ -1,42 +1,34 @@
-<div align="center">
-
-<img src="og-image.jpg" alt="Vevivo Studio — веб-дизайн и разработка" width="900">
-
 # Vevivo Studio
 
-**Сайты для бизнеса, специалистов и новых проектов.**
+A web studio site with a project estimator, a client workspace, and Telegram integration. The site supports English, Russian, and Uzbek, with responsive layouts and light and dark themes.
 
-[Открыть сайт](https://vevivo.cc.cd) · [Возможности](#возможности) · [ИИ-агенты](#ии-агенты-студии) · [Локальный запуск](#локальный-запуск) · [Архитектура](#архитектура)
+[Live site in English](https://vevivo.cc.cd/?lang=en) · [Case study](docs/case-study.md) · [Run the local demo](#local-demo) · [Architecture](#architecture)
 
-</div>
+[![Build and tests](https://github.com/popa-vevivo/Vevivo-Studio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/popa-vevivo/Vevivo-Studio/actions/workflows/ci.yml)
 
-Vevivo Studio — сайт веб-студии с каталогом услуг, интерактивным калькулятором и рабочим кабинетом для ведения клиентских проектов. Интерфейс адаптирован для компьютеров и мобильных устройств, поддерживает русский, узбекский и английский языки, светлую и тёмную темы.
+![The website cost estimator configured for a landing page with a contact form](docs/images/estimator.jpg)
 
-## Возможности
+## Features
 
-| Для клиентов | Для администратора |
+| Client workspace | Studio dashboard |
 | --- | --- |
-| Каталог услуг и интерактивные эскизы | Управление услугами, ценами и контентом |
-| Калькулятор и помощник по выбору сайта | Просмотр заявок, статусов и статистики |
-| Вход через Google и личный кабинет | Управление переписками и пользователями |
-| Отправка заявок, файлов и сообщений | Модерация отзывов и ограничение спама |
-| Согласование макетов, история проекта | Telegram-уведомления и резервные копии |
-| Диалог с помощником на сайте и в Telegram | Подборки заказов, черновики откликов, ТЗ и предварительные сметы |
+| Service catalog, interactive site concepts, and a live price estimate | Service, price, and content management |
+| Google sign-in, project requests, file uploads, and messages | Requests, statuses, activity, and customer communication |
+| Design review and project history | Review moderation, spam controls, and backups |
+| Project intake assistant on the website and in Telegram | Lead digests, draft replies, project briefs, and preliminary estimates |
 
-## ИИ-агенты студии
+## Studio Agents
 
-| Агент | Что делает | Где виден результат |
-| --- | --- | --- |
-| Поиск заказов | Сам находит открытые источники и свежие заявки на сайты. Сохраняет ссылку и дату публикации, убирает дубли, выделяет тип работ, заявленный бюджет и срочность. | Кабинет администратора и подборка в Telegram. Команда `/leads` показывает последние результаты. Первый отклик отправляется на площадке публикации. |
-| Общение с клиентами | Разбирает несколько требований за раз, отвечает на вопросы до завершения брифа и пересчитывает смету после правок. Запрос специалиста помечается в админке. | Чат на сайте и Telegram с общей историей. `/project` начинает разговор в боте, `/link` создаёт одноразовую ссылку для перехода в кабинет. |
+| Agent | Workflow |
+| --- | --- |
+| Lead discovery | A scheduled ChatGPT task checks original public listings and dates. The studio filters duplicate URLs, identifies the project type, and records any published budget or deadline. The owner receives a digest in the dashboard and on Telegram. The `/leads` command lists the latest results. |
+| Client intake | The assistant identifies the website format from the client's message, collects missing requirements, and calculates a preliminary estimate from the studio's current pricing. It updates the brief after revisions and flags requests for a human follow-up. |
 
-Сайт и бот используют общую историю в D1. Локальный классификатор определяет формат сайта по сообщению клиента, затем помощник уточняет требования по брифу. Предварительная смета рассчитывается по действующим ценам студии. Платный API для этих функций не нужен.
+The website and Telegram share conversation history in D1. The Telegram command `/project` starts a brief, and `/link` generates a one-time link to continue on the website. The text classifier and calculator run without a paid external API. See the [standalone agents repository](https://github.com/popa-vevivo/vevivo-studio-agents) for a dependency-free demo.
 
-**Проверки.** Тесты на временной SQLite-базе покрывают переход между сайтом и Telegram, расчёт сметы, права доступа и импорт результатов. Вызовы Telegram имитируются.
+## Local Demo
 
-## Локальный запуск
-
-Понадобится **Node.js 24** (с встроенным SQLite). У проекта нет обязательных сторонних npm-зависимостей.
+Use **Node.js 24**, which includes SQLite. The project has no third-party npm dependencies.
 
 ```bash
 git clone https://github.com/popa-vevivo/Vevivo-Studio.git
@@ -44,77 +36,71 @@ cd Vevivo-Studio
 npm run dev
 ```
 
-Откройте адрес, указанный в терминале (по умолчанию `http://127.0.0.1:5173`).
+- Open [the English estimator](http://127.0.0.1:5173/?lang=en#calculator) to price a sample build.
+- Open [the sample client workspace](http://127.0.0.1:5173/__preview/client?workflow=1) to load a test account with a project, status, and mockup.
+- Open [the sample studio dashboard](http://127.0.0.1:5173/__preview/admin?workflow=1) in a separate browser session to view the same sample project from the studio side.
 
-Локальный сервер использует временную базу данных с тестовыми записями. Он не подключён к рабочей базе, Google-аккаунтам и реальному Telegram-боту.
+The preview uses disposable local data and simulated services. These sign-in routes are part of the local preview server. The [case study](docs/case-study.md) includes screenshots of the estimator, submitted request, and intake assistant.
 
-### Сборка и проверки
+## Build and Test
 
 ```bash
 npm run build
 npm test
 ```
 
-Сборщик создаёт Worker в `dist/server/index.js`, включая статические ресурсы. Тесты проверяют авторизацию, расчёт стоимости, изоляцию заказов, модерацию, SEO, загрузку файлов, Telegram на имитации API и рабочий процесс проекта.
+The build creates `dist/server/index.js` with the Worker and static assets. The suite covers sign-in, pricing and submissions, project access, file uploads, review moderation, Telegram with simulated API calls, and the project workflow. GitHub Actions runs the build and test suite on pull requests and pushes to `main`.
 
-## Архитектура
+## Architecture
 
-| Компонент | Технологии |
+| Component | Implementation |
 | --- | --- |
-| Интерфейс | HTML, CSS, JavaScript |
-| Сервер | Cloudflare Workers |
-| База данных | D1 / SQLite |
-| Файлы | R2 |
-| Авторизация | Google Identity Services |
-| Уведомления и чат в Telegram | Telegram Bot API |
-| Обработка диалогов | Локальный классификатор и бриф |
+| Web interface | HTML, CSS, and vanilla JavaScript |
+| API | Cloudflare Workers |
+| Project records and conversations | Cloudflare D1 in production, SQLite in local tests |
+| Uploaded files | Cloudflare R2 |
+| Sign-in | Google Identity Services |
+| Notifications and chat | Telegram Bot API |
+| Intake | Local text classification, structured brief, and pricing rules |
 
 ```text
-Vevivo-Studio/
-├── index.html, account.html, privacy.html   # основные страницы
-├── styles.css, dashboard.css, contact.css  # адаптивная вёрстка
-├── demo-*.html                             # демонстрационные сайты
-├── project-form.js, brief.js, account.js   # интерфейс и калькулятор
-├── studio-agents.js                        # интерфейс агентов в кабинете
-├── worker/                                 # API, CRM, Telegram и серверная логика агентов
-├── drizzle/                                # SQL-миграции базы
-├── tests/                                  # локальная тестовая среда
-├── test-*.mjs                              # автоматические проверки
-├── build-worker.cjs                        # сборщик Worker
-├── wrangler.example.toml                   # пример конфигурации хостинга
-└── .env.example                            # имена настроек без значений
+index.html, account.html, privacy.html   Main pages
+styles.css, dashboard.css, contact.css  Responsive styles
+demo-*.html                             Interactive site concepts
+project-form.js, brief.js, account.js   Estimator, request form, and workspace
+studio-agents.js                        Browser interface for the agents
+worker/                                 API, project workflows, and integrations
+drizzle/                                SQL migrations
+tests/, test-*.mjs                       Local integration environment and checks
+build-worker.cjs                        Worker build script
+wrangler.example.toml                   Hosting configuration example
+.env.example                            Environment variable names
 ```
 
-## Самостоятельное размещение
+## Self-Hosting
 
-Этот проект не является полностью статическим: кабинет, заказы, чат, авторизация и Telegram требуют серверного Worker. GitHub Pages не запускает этот API.
+The estimator and pages ship with a Worker. The client workspace, authentication, project records, and Telegram integration require that Worker and its server bindings.
 
-1. Подготовьте собственные Cloudflare D1 и R2, подключив их как `DB` и `BUCKET`.
-2. Примените SQL-миграции из `drizzle/` в порядке имён. Пример конфигурации находится в `wrangler.example.toml`. Для своей среды скопируйте его в `wrangler.toml` и заполните идентификаторы ресурсов.
-3. Создайте Google OAuth Client ID типа Web application и разрешите HTTPS-origin своего сайта.
-4. Установите защищённые переменные сервера, перечисленные ниже. Не записывайте значения в публичный репозиторий.
-5. Выполните сборку с нужным доменом и разверните Worker на своём хостинге. Перед подключением своего домена и Telegram проверьте настройки и авторизацию.
+1. Create a D1 database and an R2 bucket, then bind them as `DB` and `BUCKET`.
+2. Copy `wrangler.example.toml` to `wrangler.toml`, fill in your resource identifiers, and apply the SQL migrations in `drizzle/` in filename order.
+3. Create a Google OAuth web client and authorize your site's HTTPS origin.
+4. Set server secrets in your hosting environment. Keep secret values outside the public repository.
+5. Build and deploy the Worker. Set `SITE_ORIGIN` when building for a different domain. It controls SEO and Telegram links.
 
-Для сборки с другим адресом задайте `SITE_ORIGIN` в окружении при запуске `npm run build`. По умолчанию используется адрес студии. Домен влияет на SEO и ссылки Telegram.
-
-| Настройка | Назначение |
+| Setting | Purpose |
 | --- | --- |
-| `ADMIN_EMAIL` | Подтверждённый Google email владельца; без него доступ администратора закрыт |
-| `GOOGLE_CLIENT_ID` | OAuth Client ID для Google Identity Services |
-| `STUDIO_STORAGE_KEY` | Случайный серверный ключ из 64 шестнадцатеричных символов |
-| `TELEGRAM_BOT_TOKEN` | Необязательный токен Telegram-бота |
-| `TELEGRAM_CHAT_ID` | Необязательный ID чата для уведомлений |
-| `STUDIO_LEAD_IMPORT_TOKEN` | Необязательный серверный секрет для приёма результатов от задачи поиска |
-| `SITE_ORIGIN` | Публичный HTTPS-адрес (параметр сборки) |
+| `ADMIN_EMAIL` | Verified Google account that can access the studio dashboard |
+| `GOOGLE_CLIENT_ID` | Google Identity Services OAuth client ID |
+| `STUDIO_STORAGE_KEY` | Random server-side key encoded as 64 hexadecimal characters |
+| `TELEGRAM_BOT_TOKEN` | Optional bot token |
+| `TELEGRAM_CHAT_ID` | Optional notification chat ID |
+| `STUDIO_LEAD_IMPORT_TOKEN` | Optional secret for importing scheduled lead results |
+| `SITE_ORIGIN` | Public HTTPS origin used at build time |
 
-Telegram настраивается через административную панель. Для помощника включите команды бота и примените миграции D1. На сайте студии результаты поиска передаются связанной задачей ChatGPT. При самостоятельном размещении задайте случайный секрет из 64 шестнадцатеричных символов и привяжите свою задачу поиска к `POST /api/leads/import` через заголовок `Authorization: Bearer …`. Тело запроса содержит до восьми записей в массиве `leads` с полями `url`, `published` (гггг-мм-дд), `title`, `summary` и `reply`. Используйте отдельного тестового бота при разработке.
+Configure Telegram from the studio dashboard and enable bot commands for intake. To connect a scheduled lead search, use a random 64-character hexadecimal import secret and submit results to `POST /api/leads/import` with a bearer token. The `leads` array accepts up to eight records containing `url`, `published` (YYYY-MM-DD), `title`, `summary`, and `reply`. Use a dedicated test bot during development.
 
-## Приватность и безопасность
+## Privacy
 
-В репозитории находятся только исходники, изображения, SQL-миграции, документация и тесты. Рабочая база заявок, переписки, пользовательские данные, личный email администратора, секреты и локальные сборки не публикуются. Тесты используют вымышленные аккаунты и тестовые значения. Правила `.gitignore` исключают файлы с локальными настройками и результатами сборки.
+The preview and tests use fictional accounts and test values. Production project records, conversations, and secrets live outside the repository. Local configuration and generated builds are excluded by `.gitignore`.
 
-## Контакты
-
-**Vevivo Studio** — разработка сайтов в Ташкенте и дистанционно.
-
-[Сайт](https://vevivo.cc.cd) · [Telegram](https://t.me/vevivo_studio) · [vevivo @vevivo](https://vevivo.calmcivet257.chatgpt.site/app#user=vevivo)
+[Studio website](https://vevivo.cc.cd) · [Telegram](https://t.me/vevivo_studio) · [vevivo](https://vevivo.calmcivet257.chatgpt.site/app#user=vevivo)
