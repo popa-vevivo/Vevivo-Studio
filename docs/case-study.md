@@ -6,10 +6,6 @@ Vevivo Studio gives clients a cost estimate before they write a detailed brief, 
 
 [Open the live site](https://vevivo.cc.cd/?lang=en) · [Run a local copy](../README.md#local-demo)
 
-## My Contribution
-
-I defined the requirements for the estimator and client workspace, wrote intake scenarios, and tested the website and Telegram flows. I reproduced a loop when the intake assistant received deadlines like “one month” and checked that the updated flow accepted those answers and showed contact details on submitted briefs.
-
 ## From Estimate to Workspace
 
 The screenshots show the local preview with fictional project data.
