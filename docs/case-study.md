@@ -2,9 +2,13 @@
 
 **From a website estimate to a client project**
 
-I built Vevivo Studio around a common small-studio workflow: a client wants a cost estimate before writing a detailed brief, then needs one place to track the request, send files, and review designs. My work on the project spans the estimator and request form, the client workspace, the Worker API, and the Telegram intake integration.
+Vevivo Studio gives clients a cost estimate before they write a detailed brief, then gives them a workspace to track the request, send files, and review designs.
 
 [Open the live site](https://vevivo.cc.cd/?lang=en) · [Run a local copy](../README.md#local-demo)
+
+## My Contribution
+
+I defined the requirements for the estimator and client workspace, wrote intake scenarios, and tested the website and Telegram flows. I reproduced a loop when the intake assistant received deadlines like “one month” and checked that the updated flow accepted those answers and showed contact details on submitted briefs.
 
 ## From Estimate to Workspace
 
